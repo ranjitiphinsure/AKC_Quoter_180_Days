@@ -38,10 +38,10 @@ async function downloadLatestSFTPFile() {
     console.log(`Listing files in ${exportDir}...`);
     const fileList = await sftp.list(exportDir);
 
-    const matchingFiles = fileList.filter(file => /^AKC_Sales_180_Days.*\.csv$/i.test(file.name));
+    const matchingFiles = fileList.filter(file => /^AKC_Quoter_180_Days.*\.csv$/i.test(file.name));
 
     if (matchingFiles.length === 0) {
-      throw new Error(`File 'AKC_Sales_180_Days' not found in ${exportDir}.`);
+      throw new Error(`File 'AKC_Quoter_180_Days' not found in ${exportDir}.`);
     }
 
     matchingFiles.sort((a, b) => b.modifyTime - a.modifyTime);
